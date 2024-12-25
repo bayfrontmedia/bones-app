@@ -10,7 +10,7 @@ use Bayfront\Bones\Interfaces\EventSubscriberInterface;
 /**
  * Actions to perform when environment == "dev".
  */
-class Dev extends EventSubscriber implements EventSubscriberInterface
+class DevEvents extends EventSubscriber implements EventSubscriberInterface
 {
 
     /**
