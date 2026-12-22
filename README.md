@@ -6,6 +6,7 @@ A simple boilerplate to begin building an application using the Bones framework.
 - [Author](#author)
 - [Requirements](#requirements)
 - [Installation](#installation)
+- [Tests](#tests)
 - [Documentation](#documentation)
 
 ## License
@@ -21,13 +22,14 @@ This project is open source and available under the [MIT License](LICENSE).
 
 ## Requirements
 
-* PHP `^8.0` (Tested up to `8.4`)
+* PHP `^8.2` (Tested up to `8.5`)
 
 ## Installation
 
 [![Deploy to DO](https://www.deploytodo.com/do-btn-blue.svg)](https://cloud.digitalocean.com/apps/new?repo=https://github.com/bayfrontmedia/bones-app/tree/master&refcode=7e41d0ac1ab5)
 
-When deploying to DigitalOcean, be sure to update and encrypt the `APP_KEY` environment variable as described below.
+When deploying to DigitalOcean, be sure to update the `APP_KEY` environment variable as described below.
+Its value will be encrypted.
 
 ### Create project
 
@@ -54,8 +56,8 @@ The web server must have write permissions to the `storage/app` directory.
 Typically, this is done by granting the `www-data` group ownership and write access:
 
 ```shell
-chgrp -R www-data /path/to/storage/app
-chmod -R 775 /path/to/storage/app
+mkdir -p storage/app/temp
+sudo chown -R www-data:www-data storage/app
 ```
 
 ### Start using Bones
@@ -69,6 +71,16 @@ or by viewing the public web root in your browser.
 ### Optional services
 
 Optional services can be installed by using the `php bones install:service` [console command](https://github.com/bayfrontmedia/bones/blob/master/docs/usage/console.md).
+
+## Tests
+
+```shell
+composer install
+composer test
+composer analyse
+```
+
+> **NOTE:** Tests are not included when using `composer create-project`.
 
 ## Documentation
 

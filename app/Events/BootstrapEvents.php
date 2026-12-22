@@ -19,7 +19,6 @@ class BootstrapEvents extends EventSubscriber implements EventSubscriberInterfac
     /**
      * The container will resolve any dependencies.
      */
-
     public function __construct(Response $response)
     {
         $this->response = $response;
@@ -28,7 +27,6 @@ class BootstrapEvents extends EventSubscriber implements EventSubscriberInterfac
     /**
      * @inheritDoc
      */
-
     public function getSubscriptions(): array
     {
 
@@ -40,17 +38,15 @@ class BootstrapEvents extends EventSubscriber implements EventSubscriberInterfac
     }
 
     /**
-     * Add Bones values to the HTTP response headers.
+     * Add the X-Application header to the HTTP response.
      *
      * @return void
      */
-
     public function modifyResponseHeaders(): void
     {
 
         $this->response->setHeaders([
-            'X-Application' => 'Bones',
-            'X-Application-Version' => App::getBonesVersion()
+            'X-Application' => 'Bones'
         ]);
 
     }
@@ -59,12 +55,17 @@ class BootstrapEvents extends EventSubscriber implements EventSubscriberInterfac
      * Return a sample response confirmation that Bones is successfully installed.
      * If handling HTTP requests, this would typically be removed in favor of using a router.
      *
+     * No response is sent when Bones is in maintenance mode.
+     *
      * @return void
      */
-
     public function sampleGreeting(): void
-
     {
+
+        if (App::isDown()) { // This event executes before Bones checks for maintenance mode
+            return;
+        }
+
         $this->response->setBody('<h1>Bones v' . App::getBonesVersion() . ' is successfully installed!</h1>')->send();
     }
 

@@ -12,6 +12,8 @@ use Bayfront\HttpResponse\Response;
  *
  * This controller should only be resolved by the exception handler,
  * which will have already set the response status code.
+ *
+ * It is not used in debug mode, or when the request accepts a JSON response.
  */
 class Errors extends Controller
 {
@@ -24,7 +26,6 @@ class Errors extends Controller
      * The container will resolve any dependencies.
      * EventService is required by the abstract controller.
      */
-
     public function __construct(EventService $events, FilterService $filters, Response $response)
     {
         $this->events = $events;
@@ -37,10 +38,11 @@ class Errors extends Controller
     /**
      * 404
      *
-     * @param array $data (Exception data)
+     * Executes the error.404 event and filters the body using the response.body filter.
+     *
+     * @param array<string, mixed> $data (Exception data)
      * @return void
      */
-
     public function error404(array $data): void
     {
 
@@ -48,7 +50,10 @@ class Errors extends Controller
 
         $body = '<h1>&#x26D4; 404: Not Found</h1>';
 
-        $this->response->setBody($this->filters->doFilter('response.body', $body))->send();
+        /** @var string $body */
+        $body = $this->filters->doFilter('response.body', $body);
+
+        $this->response->setBody($body)->send();
     }
 
 }

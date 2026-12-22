@@ -16,4 +16,4 @@ A simple boilerplate to begin building an application using the Bones framework.
 - [Filters](/docs/filters/README.md)
 - [Models](/docs/app/models.md)
 - [Services](/docs/app/services.md)
-- [Utilities](/docs/app/utilties.md)
+- [Utilities](/docs/app/utilities.md)
