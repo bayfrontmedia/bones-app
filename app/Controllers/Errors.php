@@ -24,7 +24,6 @@ class Errors extends Controller
      * The container will resolve any dependencies.
      * EventService is required by the abstract controller.
      */
-
     public function __construct(EventService $events, FilterService $filters, Response $response)
     {
         $this->events = $events;
@@ -40,7 +39,6 @@ class Errors extends Controller
      * @param array $data (Exception data)
      * @return void
      */
-
     public function error404(array $data): void
     {
 

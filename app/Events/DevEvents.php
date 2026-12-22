@@ -16,7 +16,6 @@ class DevEvents extends EventSubscriber implements EventSubscriberInterface
     /**
      * The container will resolve any dependencies.
      */
-
     public function __construct()
     {
 
@@ -25,7 +24,6 @@ class DevEvents extends EventSubscriber implements EventSubscriberInterface
     /**
      * @inheritDoc
      */
-
     public function getSubscriptions(): array
     {
 
@@ -44,7 +42,6 @@ class DevEvents extends EventSubscriber implements EventSubscriberInterface
      *
      * @return void
      */
-
     public function sampleMethod(): void
     {
         // Do something amazing

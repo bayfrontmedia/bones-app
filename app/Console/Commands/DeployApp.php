@@ -20,7 +20,6 @@ class DeployApp extends Command
     /**
      * @return void
      */
-
     protected function configure(): void
     {
 
@@ -35,7 +34,6 @@ class DeployApp extends Command
      * @return int
      * @throws Exception
      */
-
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
 

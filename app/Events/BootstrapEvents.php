@@ -19,7 +19,6 @@ class BootstrapEvents extends EventSubscriber implements EventSubscriberInterfac
     /**
      * The container will resolve any dependencies.
      */
-
     public function __construct(Response $response)
     {
         $this->response = $response;
@@ -28,7 +27,6 @@ class BootstrapEvents extends EventSubscriber implements EventSubscriberInterfac
     /**
      * @inheritDoc
      */
-
     public function getSubscriptions(): array
     {
 
@@ -44,7 +42,6 @@ class BootstrapEvents extends EventSubscriber implements EventSubscriberInterfac
      *
      * @return void
      */
-
     public function modifyResponseHeaders(): void
     {
 
@@ -61,7 +58,6 @@ class BootstrapEvents extends EventSubscriber implements EventSubscriberInterfac
      *
      * @return void
      */
-
     public function sampleGreeting(): void
 
     {

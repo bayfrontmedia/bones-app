@@ -23,8 +23,8 @@
     "preferred-install": "dist"
   },
   "require": {
-    "php": "^8.0",
-    "bayfrontmedia/bones": "^5.3"
+    "php": "^8.2",
+    "bayfrontmedia/bones": "^5.4"
   },
   "require-dev": {
   },

@@ -21,7 +21,7 @@ This project is open source and available under the [MIT License](LICENSE).
 
 ## Requirements
 
-* PHP `^8.0` (Tested up to `8.4`)
+* PHP `^8.2` (Tested up to `8.5`)
 
 ## Installation
 
@@ -54,8 +54,8 @@ The web server must have write permissions to the `storage/app` directory.
 Typically, this is done by granting the `www-data` group ownership and write access:
 
 ```shell
-chgrp -R www-data /path/to/storage/app
-chmod -R 775 /path/to/storage/app
+mkdir -p storage/app/temp
+sudo chown -R www-data:www-data storage/app
 ```
 
 ### Start using Bones

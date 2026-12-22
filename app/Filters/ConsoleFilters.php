@@ -16,7 +16,6 @@ class ConsoleFilters extends FilterSubscriber implements FilterSubscriberInterfa
     /**
      * The container will resolve any dependencies.
      */
-
     public function __construct()
     {
 
@@ -25,7 +24,6 @@ class ConsoleFilters extends FilterSubscriber implements FilterSubscriberInterfa
     /**
      * @inheritDoc
      */
-
     public function getSubscriptions(): array
     {
 
@@ -41,7 +39,6 @@ class ConsoleFilters extends FilterSubscriber implements FilterSubscriberInterfa
      * @param array $data
      * @return array
      */
-
     public function addAppVersion(array $data): array
     {
         $data['App version'] = App::getConfig('app.version', 'UNKNOWN');
