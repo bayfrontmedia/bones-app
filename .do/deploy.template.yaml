@@ -11,6 +11,7 @@ spec:
       run_command: heroku-php-apache2 public/
       envs:
         - key: APP_KEY
+          type: SECRET
           value: "SECURE_APP_KEY"
         - key: APP_DEBUG
           value: "false"

@@ -36,7 +36,7 @@ class Errors extends Controller
     /**
      * 404
      *
-     * @param array $data (Exception data)
+     * @param array<string, mixed> $data (Exception data)
      * @return void
      */
     public function error404(array $data): void
@@ -46,7 +46,10 @@ class Errors extends Controller
 
         $body = '<h1>&#x26D4; 404: Not Found</h1>';
 
-        $this->response->setBody($this->filters->doFilter('response.body', $body))->send();
+        /** @var string $body */
+        $body = $this->filters->doFilter('response.body', $body);
+
+        $this->response->setBody($body)->send();
     }
 
 }

@@ -1,6 +1,6 @@
 # Configuration
 
-The configuration files are located at `/confg`.
+The configuration files are located at `/config`.
 
 - [App](#app)
 

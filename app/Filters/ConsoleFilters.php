@@ -36,8 +36,8 @@ class ConsoleFilters extends FilterSubscriber implements FilterSubscriberInterfa
     /**
      * Add app version to the about:bones console command.
      *
-     * @param array $data
-     * @return array
+     * @param array<string, mixed> $data
+     * @return array<string, mixed>
      */
     public function addAppVersion(array $data): array
     {

@@ -38,7 +38,7 @@ class BootstrapEvents extends EventSubscriber implements EventSubscriberInterfac
     }
 
     /**
-     * Add Bones values to the HTTP response headers.
+     * Add Bones value to the HTTP response headers.
      *
      * @return void
      */
@@ -46,8 +46,7 @@ class BootstrapEvents extends EventSubscriber implements EventSubscriberInterfac
     {
 
         $this->response->setHeaders([
-            'X-Application' => 'Bones',
-            'X-Application-Version' => App::getBonesVersion()
+            'X-Application' => 'Bones'
         ]);
 
     }
@@ -59,8 +58,12 @@ class BootstrapEvents extends EventSubscriber implements EventSubscriberInterfac
      * @return void
      */
     public function sampleGreeting(): void
-
     {
+
+        if (App::isDown()) { // This event executes before Bones checks for maintenance mode
+            return;
+        }
+
         $this->response->setBody('<h1>Bones v' . App::getBonesVersion() . ' is successfully installed!</h1>')->send();
     }
 
