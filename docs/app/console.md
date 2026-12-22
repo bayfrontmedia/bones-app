@@ -8,7 +8,7 @@ Bones console documentation can be found [here](https://github.com/bayfrontmedia
 
 ## DeployApp
 
-This command is designed to help facilitate the app deployment process.
+This console command is designed to help facilitate the app deployment process.
 
 An example has been given, but you will most likely need to customize this command
 depending on your application and server configuration.

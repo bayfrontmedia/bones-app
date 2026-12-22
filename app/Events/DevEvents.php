@@ -8,7 +8,7 @@ use Bayfront\Bones\Application\Utilities\App;
 use Bayfront\Bones\Interfaces\EventSubscriberInterface;
 
 /**
- * Actions to perform when environment == "dev".
+ * Actions to perform when the environment is "dev".
  */
 class DevEvents extends EventSubscriber implements EventSubscriberInterface
 {

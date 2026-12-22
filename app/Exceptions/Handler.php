@@ -10,6 +10,8 @@ use Throwable;
 
 /**
  * Exception Handler.
+ *
+ * Responsible for managing how the app responds to exceptions.
  */
 class Handler extends ExceptionHandler implements ExceptionHandlerInterface
 {

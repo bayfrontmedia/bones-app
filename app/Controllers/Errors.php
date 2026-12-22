@@ -12,6 +12,8 @@ use Bayfront\HttpResponse\Response;
  *
  * This controller should only be resolved by the exception handler,
  * which will have already set the response status code.
+ *
+ * It is not used in debug mode, or when the request accepts a JSON response.
  */
 class Errors extends Controller
 {
@@ -35,6 +37,8 @@ class Errors extends Controller
 
     /**
      * 404
+     *
+     * Executes the error.404 event and filters the body using the response.body filter.
      *
      * @param array<string, mixed> $data (Exception data)
      * @return void

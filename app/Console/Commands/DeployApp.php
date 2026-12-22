@@ -13,6 +13,10 @@ use Symfony\Component\Console\Output\OutputInterface;
  * DeployApp Command.
  *
  * This console command is designed to help facilitate the app deployment process.
+ * It should be customized depending on the application and server configuration.
+ *
+ * If any step fails, the deployment stops and a non-zero exit code is returned.
+ * Bones stays in maintenance mode if it was already entered.
  */
 class DeployApp extends Command
 {
@@ -25,7 +29,7 @@ class DeployApp extends Command
 
         $this->setName('deploy:app')
             ->setDescription('Deploy application')
-            ->addArgument('target', InputArgument::REQUIRED, 'ie: origin/master (branch), v1.0.0 (tag), or commit hash');
+            ->addArgument('target', InputArgument::REQUIRED, 'e.g.: origin/master (branch), v1.0.0 (tag), or commit hash');
     }
 
     /**

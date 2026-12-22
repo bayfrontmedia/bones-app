@@ -9,11 +9,7 @@ Actions to perform in order to bootstrap the application.
 
 ## modifyResponseHeaders
 
-Add Bones value to the [HTTP response](https://github.com/bayfrontmedia/bones/blob/master/docs/services/response.md) headers.
-
-The following header is added:
-
-- `X-Application`
+Add the `X-Application` header to the [HTTP response](https://github.com/bayfrontmedia/bones/blob/master/docs/services/response.md).
 
 ## sampleGreeting
 

@@ -38,7 +38,7 @@ class BootstrapEvents extends EventSubscriber implements EventSubscriberInterfac
     }
 
     /**
-     * Add Bones value to the HTTP response headers.
+     * Add the X-Application header to the HTTP response.
      *
      * @return void
      */
@@ -54,6 +54,8 @@ class BootstrapEvents extends EventSubscriber implements EventSubscriberInterfac
     /**
      * Return a sample response confirmation that Bones is successfully installed.
      * If handling HTTP requests, this would typically be removed in favor of using a router.
+     *
+     * No response is sent when Bones is in maintenance mode.
      *
      * @return void
      */
