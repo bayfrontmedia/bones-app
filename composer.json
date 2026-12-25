@@ -24,7 +24,7 @@
   },
   "require": {
     "php": "^8.2",
-    "bayfrontmedia/bones": "^5.4"
+    "bayfrontmedia/bones": "^5.5"
   },
   "require-dev": {
     "phpstan/phpstan": "^2.0",
